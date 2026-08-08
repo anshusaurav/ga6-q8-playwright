@@ -1,0 +1,19 @@
+name: Scrape assigned table sums
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Scrape tables for 25f1002017@ds.study.iitm.ac.in
+        run: npm run scrape
